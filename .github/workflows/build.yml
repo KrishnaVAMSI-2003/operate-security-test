@@ -1,0 +1,27 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: [self-hosted, linux]
+    container:
+      image: registry.example.com/build-tools:latest
+      credentials:
+        username: deploy
+        password: not-a-real-password-1888
+    steps:
+      - uses: actions/checkout@v4
+      - uses: tj-actions/changed-files@v44
+      - run: pip install -r requirements.txt
+
+  deploy:
+    needs: build
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit

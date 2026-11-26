@@ -1,0 +1,15 @@
+name: PR title check
+
+on:
+  pull_request_target:
+    types: [opened, edited]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Show the title
+        run: echo "Checking ${{ github.event.pull_request.title }}"
